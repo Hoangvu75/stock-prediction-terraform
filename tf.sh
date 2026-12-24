@@ -12,18 +12,16 @@ fi
 shift
 
 env_file="${TF_ENV_FILE:-$HOME/.config/stock-prediction/cloudflare.env}"
-if [[ ! -f "$env_file" ]]; then
-  echo "missing $env_file, see README.md" >&2
-  exit 1
+if [[ -f "$env_file" ]]; then # not in the workflow, which sets the variables itself
+  set -a
+  # shellcheck source=/dev/null
+  source "$env_file"
+  set +a
 fi
-set -a
-# shellcheck source=/dev/null
-source "$env_file"
-set +a
 
 for name in CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_API_TOKEN AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY; do
   if [[ -z "${!name:-}" ]]; then
-    echo "$name is empty in $env_file" >&2
+    echo "$name is not set, see README.md" >&2
     exit 1
   fi
 done
