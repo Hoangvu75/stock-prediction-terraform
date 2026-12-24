@@ -6,7 +6,7 @@ Kubernetes cluster. What runs inside the cluster is in
 
 | Stack | Manages |
 |---|---|
-| `cloudflare/` | The private R2 bucket `stock-prediction-dvc`, the remote storage for DVC |
+| `cloudflare/` | Two private R2 buckets: `stock-prediction-dvc`, the remote storage for DVC, and `stock-prediction-mlflow`, the files of MLflow |
 
 Each stack has its own state in the R2 bucket `stock-prediction-tfstate`. R2 also holds the lock, so two people
 cannot apply at the same time.
@@ -56,4 +56,4 @@ Requires Terraform 1.17 and a Cloudflare account with an R2 subscription.
   secret would end up in the state. Tokens are created in the dashboard.
 - **DVC shares this token for now**, on one developer machine. Before it is used inside the cluster, it gets its own
   token, limited to reading and writing objects in `stock-prediction-dvc`.
-- **The data bucket cannot be destroyed by Terraform** (`prevent_destroy`), because R2 has no versioning.
+- **The buckets cannot be destroyed by Terraform** (`prevent_destroy`), because R2 has no versioning.
