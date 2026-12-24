@@ -1,0 +1,11 @@
+# State and plans can contain secrets
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+.terraform/
+crash.log
+
+# Credentials
+.env
+*.env
