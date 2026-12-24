@@ -53,5 +53,7 @@ Requires Terraform 1.17 and a Cloudflare account with an R2 subscription.
 
 - **No secrets here.** Neither credentials nor state files are committed.
 - **Terraform does not create API tokens.** It would need permission to create any token in the account, and the new
-  secret would end up in the state. The DVC token is created in the dashboard, limited to its one bucket.
+  secret would end up in the state. Tokens are created in the dashboard.
+- **DVC shares this token for now**, on one developer machine. Before it is used inside the cluster, it gets its own
+  token, limited to reading and writing objects in `stock-prediction-dvc`.
 - **The data bucket cannot be destroyed by Terraform** (`prevent_destroy`), because R2 has no versioning.
