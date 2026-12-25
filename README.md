@@ -6,7 +6,7 @@ Kubernetes cluster. What runs inside the cluster is in
 
 | Stack | Manages |
 |---|---|
-| `cloudflare/` | The private R2 buckets: `stock-prediction-dvc`, the remote storage for DVC; `stock-prediction-mlflow`, the files of MLflow; `stock-prediction-postgres`, the backups of the databases |
+| `cloudflare/` | Private R2 buckets: `stock-prediction-dvc`, the remote storage for DVC; `stock-prediction-mlflow`, the files of MLflow; `stock-prediction-postgres`, the backups of the databases; `stock-prediction-daily`, the prices, features and predictions of each session |
 
 Each stack has its own state in the R2 bucket `stock-prediction-tfstate`. R2 also holds the lock, so two people
 cannot apply at the same time.
